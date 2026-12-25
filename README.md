@@ -58,6 +58,7 @@ flowchart LR
 
 Built a targeted password list (seeded from a standard wordlist, with the real credential appended); confirmed network reachability from `kali` (172.17.0.5) to `Workstation` (172.17.0.4) across the peered VNets; validated that the target's RDP service used NLA (Network Level Authentication) — an earlier attempt with Crowbar failed outright because Crowbar's underlying client doesn't support NLA, which itself was a useful negative-result finding.
 
+![](images/password-list.png)
 password-list
 
 ### 2. Execution
@@ -68,7 +69,7 @@ Ran a credential-brute-force attack against the domain account `bsmith` over RDP
 hydra -l bsmith -P passwords.txt -t 4 rdp://172.17.0.4
 ```
 
-brute-force-kali
+![](images/brute-force-kali.png)
 
 Hydra reported a valid credential match at runtime, confirmed independently of SIEM visibility.
 
