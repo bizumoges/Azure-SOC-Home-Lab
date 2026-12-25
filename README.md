@@ -89,7 +89,7 @@ index=endpoint host="workstation" (EventCode=4624 OR EventCode=4625) src="kali"
 
 This produced a single sequential table: a run of `FAILED` attempts from `src=kali`, `user=bsmith`, `Logon_Type=3`, ending in a `SUCCESS` row from the same source and account — the complete brute-force-then-compromise signature in one Splunk view.
 
-Full-timestamped-correlation
+![](images/Full-timestamped-correlation.png)
 
 ### 4. Verdict
 
