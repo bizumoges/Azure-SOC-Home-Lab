@@ -58,7 +58,7 @@ flowchart LR
 
 Built a targeted password list (seeded from a standard wordlist, with the real credential appended); confirmed network reachability from `kali` (172.17.0.5) to `Workstation` (172.17.0.4) across the peered VNets; validated that the target's RDP service used NLA (Network Level Authentication) — an earlier attempt with Crowbar failed outright because Crowbar's underlying client doesn't support NLA, which itself was a useful negative-result finding.
 
-![](images/password-list.png)
+![](../images/password-list.png)
 
 
 ### 2. Execution
@@ -69,7 +69,7 @@ Ran a credential-brute-force attack against the domain account `bsmith` over RDP
 hydra -l bsmith -P passwords.txt -t 4 rdp://172.17.0.4
 ```
 
-![](images/brute-force-kali.png)
+![](../images/brute-force-kali.png)
 
 Hydra reported a valid credential match at runtime, confirmed independently of SIEM visibility.
 
@@ -89,7 +89,7 @@ index=endpoint host="workstation" (EventCode=4624 OR EventCode=4625) src="kali"
 
 This produced a single sequential table: a run of `FAILED` attempts from `src=kali`, `user=bsmith`, `Logon_Type=3`, ending in a `SUCCESS` row from the same source and account — the complete brute-force-then-compromise signature in one Splunk view.
 
-![](images/Full-timestamped-correlation.png)
+![](../images/Full-timestamped-correlation.png)
 
 ### 4. Verdict
 
@@ -101,7 +101,7 @@ Unlike a typical lab write-up that lists containment steps "as would apply in pr
 
 **a. Password reset on `bsmith`**
 
-![](images/password-reset-log.png)
+![](../images/password-reset-log.png)
 
 Validated: EventCode 4724 (password reset attempt) and 4738 (user account changed) on `dc01`, timestamped to the remediation action.
 
@@ -109,7 +109,7 @@ Validated: EventCode 4724 (password reset attempt) and 4738 (user account change
 
 Added an NSG Deny rule on the Workstation's NSG: source `172.17.0.5/32`, all ports, all protocols, priority lower than existing Allow rules. Initial version scoped only to destination port 3389 (RDP) was deliberately widened to **all ports/protocols**, since the source IP belongs exclusively to the attacker-simulation host with no legitimate traffic to preserve — the least-disruptive containment action here is also the most complete one.
 
-![](images/Network-layer-block-of-the-attacker-IP.png)
+![](../images/Network-layer-block-of-the-attacker-IP.png)
 
 Validated with a before/after comparison: Hydra, which had previously found a valid credential, now fails outright:
 
@@ -119,7 +119,7 @@ Validated with a before/after comparison: Hydra, which had previously found a va
 0 of 1 target completed, 0 valid password found
 ```
 
-![](images/The-connection-failed-to-establish.png)
+![](../images/The-connection-failed-to-establish.png)
 
 No corresponding Windows Security events were generated for this later attempt — consistent with a network-layer drop that never reaches the authentication stack, rather than an authentication-layer rejection.
 
@@ -130,7 +130,7 @@ index=endpoint user="bsmith" earliest=<time of confirmed compromise>
 | stats count by EventCode, host
 ```
 
-![](images/remediation-events-logs.png)
+![](../images/remediation-events-logs.png)
 
 Result: only the analyst's own remediation events (4724, 4738 on `dc01`) appeared after the compromise window — no evidence of further authentication, process execution, or network activity by `bsmith` on any other host. Documented as a checked, negative finding rather than an assumption.
 
@@ -144,13 +144,13 @@ True MFA (Conditional Access) was out of scope for a non-Entra-ID-joined lab on 
 | Account lockout duration | 15 minutes |
 | Reset account lockout counter after | 15 minutes |
 
-![](images/Account-Lockout-Policy.png)
+![](../images/Account-Lockout-Policy.png)
 
 Configured via the Group Policy Management Editor GUI on `dc01`. `gpupdate /force` was **not** run manually on either machine; by the time the policy was re-tested, enough real time had elapsed for Windows' default background Group Policy refresh cycle (every 90–120 minutes, with a randomized offset) to apply the setting on its own — confirmed working by the lockout test below. Lesson: for a tight, deterministic test cycle, explicitly running `gpupdate /force` on both `dc01` and `Workstation` is the more reliable choice; relying on the refresh interval worked here only because enough time happened to pass first.
 
 **Validated with a live re-test** (domain-qualified logon, `SOCLAB\bsmith`, intentionally wrong password, repeated manually):
 
-![](images/intentionally-wrong-password.png)
+![](../images/intentionally-wrong-password.png)
 
 | EventCode | host | Sub_Status | Meaning |
 | --- | --- | --- | --- |
@@ -159,7 +159,7 @@ Configured via the Group Policy Management Editor GUI on `dc01`. `gpupdate /forc
 | 4625 | Workstation | `0xC000006A` | The 5th attempt itself (concurrent with the lockout event) |
 | 4625 | Workstation | **`0x0`** | A 6th attempt, rejected for a **different reason** — the account was already locked, not because the password was wrong |
 
-![](images/Re-test-logs.pn)
+![](../images/Re-test-logs.pn)
 
 The change in `Sub_Status` on the final row is the proof that the control is actively enforcing, not just logged: the same EventCode (4625) with two different underlying causes before and after the threshold was crossed.
 
