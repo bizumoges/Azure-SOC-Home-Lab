@@ -4,7 +4,8 @@ A SOC lab in Microsoft Azure: attack simulation, detection in Splunk,
 investigation, containment and MITRE ATT&CK mapping.
 
 ## Architecture
-(diagram)
+![](images/lab-diagram.png)
+
 Domain Controller, Windows workstation, Splunk server and Kali,
 in two peered VNets. Telemetry: Windows Event Logs and Sysmon.
 
