@@ -21,6 +21,3 @@ Hydra attack from Kali, detected in Splunk, contained and validated.
 | PowerShell | T1059.001 | Planned |
 | Clear Windows Event Logs | T1685.005 | Planned |
 
-## Key Lessons
-- Install the Splunk add-ons for Windows and Sysmon before building detections.
-- Test domain account controls with a domain-qualified username.
