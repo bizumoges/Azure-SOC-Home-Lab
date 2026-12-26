@@ -1,6 +1,6 @@
 # Incident Report: Case #001
 
-**Analyst:** [שם] · **Date:** 2026-12-24 · **Classification:** Internal / Lab Exercise
+**Analyst:** Bizu · **Date:** 2026-12-24 · **Classification:** Internal / Lab Exercise
 
 ---
 
