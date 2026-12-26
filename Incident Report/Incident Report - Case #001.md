@@ -14,12 +14,10 @@ A brute-force attack against the domain account `bsmith` via RDP was detected on
 
 | Time | Event |
 | --- | --- |
-| T+0 | Repeated failed RDP logon attempts (EventCode 4625) against `bsmith` from 172.17.0.5 |
-| T+~2 min | Successful logon (EventCode 4624) from the same source/account — credential compromise confirmed |
-| T+5 min | Analyst identified the pattern in Splunk, correlated source → failures → success |
-| T+10 min | Containment actions initiated (password reset, network block) |
-| T+20 min | Compensating control (account lockout policy) deployed and re-tested |
-
+| 24/12/26 16:32:48 | Repeated failed RDP logon attempts (EventCode 4625) against `bsmith` from 172.17.0.5 |
+| 24/12/26 16:32:58 | Successful logon (EventCode 4624) from the same source/account — credential compromise confirmed |
+| Same day, over the following ~2 hours | Triage, containment (password reset, NSG block), and the compensating control (account lockout policy) were implemented — see soc-case-01-rdp-bruteforce.md for each action's supporting evidence |
+| 2026-12-24 21:37:50 | Account Lockout Policy validated live: 4625 ×4 (bad password) → 4740 (account locked) → 4625 (different Sub_Status — rejected because the account was already locked) |
 
 ---
 
