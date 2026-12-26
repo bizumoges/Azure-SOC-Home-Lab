@@ -23,21 +23,21 @@ A brute-force attack against the domain account `bsmith` via RDP was detected on
 
 ## Evidence
 ### Attack correlation
-![SCREENSHOT 1 — Attack correlation](images/Full-timestamped-correlation.png)
+![SCREENSHOT 1 — Attack correlation](../images/Full-timestamped-correlation.png)
 
 ### Containment: password reset confirmed
-![SCREENSHOT 2 — Containment: password reset confirmed](images/password-reset-log.png)
+![SCREENSHOT 2 — Containment: password reset confirmed](../images/password-reset-log.png)
 
 ### Containment: network block validated
-![SCREENSHOT 3 — Containment: network block validated](images/Network-layer-block-of-the-attacker-IP.png)
+![SCREENSHOT 3 — Containment: network block validated](../images/Network-layer-block-of-the-attacker-IP.png)
 
-![SCREENSHOT 4](images/The-connection-failed-to-establish.png)
+![SCREENSHOT 4](../images/The-connection-failed-to-establish.png)
 
 ### Lateral movement review
-![SCREENSHOT 5 — Lateral movement review](images/password-reset-log.png)
+![SCREENSHOT 5 — Lateral movement review](../images/password-reset-log.png)
 
 ### Lockout policy validated
-![SCREENSHOT 6 — Lockout policy validated](images/Account-Lockout-Policy.png)
+![SCREENSHOT 6 — Lockout policy validated](../images/Account-Lockout-Policy.png)
 
 ---
 
