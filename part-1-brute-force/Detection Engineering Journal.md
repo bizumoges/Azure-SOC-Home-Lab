@@ -17,19 +17,19 @@ index=endpoint EventCode=4625 earliest-15m
 
 The threshold (5 failures) was chosen deliberately to match the lab's Account Lockout Policy threshold from this case, so the detection rule and the compensating control agree on what counts as "an attack."
 
-![](../image/RDP-Alert-creation)
-![](../image/Alert-saved)
+![](../images/RDP-Alert-creation.png)
+![](../images/Alertsaved.png)
 
 ### Testing it — and finding a tuning problem
 
 Re-ran a manual failed-logon burst against `bsmith` specifically to confirm the alert actually fires — an alert that has never been watched fire is unverified, not working. It did fire, but **three times in a row** for what was a single incident. Root cause: the alert's lookback window (`earliest=-15m`, a deliberate safety margin against events that get indexed a little late) was three times wider than the 5-minute schedule interval, so the same burst of failed logons fell inside three consecutive scheduled evaluations of the search.
 
-![](../image/3-alerts)
+![](../images/3-alerts.png)
 
 ### Tuning: Throttle
 
 Fixed by enabling Splunk's built-in **Throttle** (suppress re-firing for 20 minutes after the first alert fires). Re-tested with a fresh failed-logon burst: the alert fired once, at the next scheduled cycle, and then stayed silent through two further scheduled cycles that still technically "saw" the same underlying data — confirming the fix worked as intended, not just that the alert happened to fire once.
 
-![](../images/aleart-tunning)
-![](../images/tunning-results)
+![](../images/aleart-tunning.png)
+![](../images/tunning-results.png)
 *(The full rule definition, known false-positive sources, tuning notes, and both validation tests — including exact timestamps — are tracked in `./detection-rule-catalog.md`.)*
