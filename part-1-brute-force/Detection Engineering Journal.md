@@ -18,7 +18,7 @@ index=endpoint EventCode=4625 earliest-15m
 The threshold (5 failures) was chosen deliberately to match the lab's Account Lockout Policy threshold from this case, so the detection rule and the compensating control agree on what counts as "an attack."
 
 ![](../images/RDP-Alert-creation.png)
-![](../images/Alertsaved.png)
+![](../images/Alert-saved.png)
 
 ### Testing it — and finding a tuning problem
 
