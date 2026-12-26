@@ -167,5 +167,3 @@ The change in `Sub_Status` on the final row is the proof that the control is act
 
 Confirmed brute-force pattern + confirmed successful logon from an untrusted/unexpected source → escalate immediately; do not wait for a full timeline before containing the account.
 
-## Incident Report
-[Incident Report - Case #001](part-1-brute-force/incident-report.md)
